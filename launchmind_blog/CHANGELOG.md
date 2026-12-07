@@ -17,6 +17,9 @@ Release candidate. Customer rollout is not authorized by this artifact.
   admission. Pending enrollment holds delivery; signed failures never downgrade.
 - Enforce the actual Odoo 18 runtime and isolate native database duplicates.
 - Produce a versioned reproducible ZIP and an allowlisted release-mirror export.
+- Article requests: the browser beacon also reports `tel:` and `mailto:` link
+  clicks (only the scheme, never the number or address) and one submitted
+  non-search form per page view as `form_submit`, without any field values.
 
 Customer installation, production migrations, canary publication, backlog
 activation and live IndexNow submission are not part of release preparation.

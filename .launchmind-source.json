@@ -1,7 +1,7 @@
 {
   "format": 1,
   "source_repository": "Promesses-alfa/Launchmind.io",
-  "source_sha": "87e04ca1cbad884f432e470568f0b6d8b62fc2bf",
+  "source_sha": "8e3067ca4f2652dc289336dd7512b56599a6cea9",
   "files": [
     {
       "path": "docs/design/odoo-discovery-measurement.md",
@@ -29,7 +29,7 @@
     },
     {
       "path": "launchmind_blog/CHANGELOG.md",
-      "sha256": "9e2c8bf6b2f531fe4ddd6868283a2fdfd3ef7f40edaf9d87e3e293d509705c81"
+      "sha256": "524d27c0fc93baab5d7dedff986368ac280985f1ef4e5033424eb56a7af7b7b7"
     },
     {
       "path": "launchmind_blog/LICENSE",
@@ -169,7 +169,7 @@
     },
     {
       "path": "launchmind_blog/utils/telemetry.py",
-      "sha256": "9f32e0c25ee6ea1663c29c5e525a9a38cf2feb0be57b5fbee6c04861fdc3941a"
+      "sha256": "4e6857e17f9537ec7986bc294869cd4ccf22f35bef606eb51425564f9511c597"
     },
     {
       "path": "launchmind_blog/utils/webhook_values.py",

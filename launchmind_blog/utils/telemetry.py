@@ -123,10 +123,20 @@ _SCRIPT = (
     'headers:{"Content-Type":"text/plain"}})}catch(e){}}'
     'send({event_type:"page_view"});'
     'function click(e){var t=e.target,a=t&&t.closest?t.closest("a[href]"):null;'
-    'if(!a)return;var h=a.href;if(!/^https?:\\/\\//i.test(h))return;'
+    'if(!a)return;var h=a.href,l=(h||"").toLowerCase();'
+    # Bellen en mailen tellen als aanvraag: alleen het schema, nooit het
+    # nummer of adres.
+    'if(l.indexOf("tel:")===0)h="tel:";else if(l.indexOf("mailto:")===0)h="mailto:";'
+    'else if(!/^https?:\\/\\//i.test(h))return;'
     'send({event_type:"click",target_url:h})}'
     'document.addEventListener("click",click,true);'
-    'document.addEventListener("auxclick",function(e){if(e.button===1)click(e)},true)'
+    'document.addEventListener("auxclick",function(e){if(e.button===1)click(e)},true);'
+    # Verstuurd formulier: een aanvraag, zonder veldwaarden, hooguit een keer
+    # per paginaweergave. Zoekformulieren tellen niet.
+    'var fs=0;document.addEventListener("submit",function(e){var f=e.target;'
+    'if(fs||!f||!f.getAttribute)return;'
+    'if(f.getAttribute("role")==="search"||f.querySelector("input[type=search],input[name=search]"))return;'
+    'fs=1;send({event_type:"form_submit"})},true)'
     '})(%s);'
 )
 
